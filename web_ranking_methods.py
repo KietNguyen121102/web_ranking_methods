@@ -100,7 +100,7 @@ def markov_chain_mc1(rankings, iterations=100):
     all_items = set()
     for ranking in rankings:
         all_items.update(ranking.keys())
-    all_items = list(all_items)
+    all_items = sorted(list(all_items))
     n = len(all_items)
     item_to_idx = {item: i for i, item in enumerate(all_items)}
     
@@ -125,6 +125,12 @@ def markov_chain_mc1(rankings, iterations=100):
     for _ in range(iterations):
         state = state @ transition
     
+    print('Transition matrix: ')
+    print('Items (rows/cols):', all_items)
+ 
+    print(transition )
+    print('State: ',state)
+
     sorted_items = sorted(enumerate(all_items), key=lambda x: state[x[0]], reverse=True)
     return {item: i+1 for i, (_, item) in enumerate(sorted_items)}
 
@@ -137,7 +143,7 @@ def markov_chain_mc2(rankings, iterations=100):
     all_items = set()
     for ranking in rankings:
         all_items.update(ranking.keys())
-    all_items = list(all_items)
+    all_items = sorted(list(all_items))
     n = len(all_items)
     item_to_idx = {item: i for i, item in enumerate(all_items)}
     
@@ -165,6 +171,12 @@ def markov_chain_mc2(rankings, iterations=100):
     for _ in range(iterations):
         state = state @ transition
     
+    print('Transition matrix: ')
+    print('Items (rows/cols):', all_items)
+ 
+    print(transition )
+    print('State: ',state)
+
     sorted_items = sorted(enumerate(all_items), key=lambda x: state[x[0]], reverse=True)
     return {item: i+1 for i, (_, item) in enumerate(sorted_items)}
 
@@ -177,7 +189,7 @@ def markov_chain_mc3(rankings, iterations=100):
     all_items = set()
     for ranking in rankings:
         all_items.update(ranking.keys())
-    all_items = list(all_items)
+    all_items = sorted(list(all_items))
     n = len(all_items)
     item_to_idx = {item: i for i, item in enumerate(all_items)}
     
@@ -211,6 +223,12 @@ def markov_chain_mc3(rankings, iterations=100):
     for _ in range(iterations):
         state = state @ transition
     
+    print('Transition matrix: ') 
+    print('Items (rows/cols):', all_items)
+
+    print(transition )
+    print('State: ',state)
+    
     sorted_items = sorted(enumerate(all_items), key=lambda x: state[x[0]], reverse=True)
     return {item: i+1 for i, (_, item) in enumerate(sorted_items)}
 
@@ -223,7 +241,7 @@ def markov_chain_mc4(rankings, iterations=100):
     all_items = set()
     for ranking in rankings:
         all_items.update(ranking.keys())
-    all_items = list(all_items)
+    all_items = sorted(list(all_items))
     n = len(all_items)
     item_to_idx = {item: i for i, item in enumerate(all_items)}
     
@@ -260,6 +278,12 @@ def markov_chain_mc4(rankings, iterations=100):
     for _ in range(iterations):
         state = state @ transition
     
+    print('Transition matrix: ') 
+    print('Items (rows/cols):', all_items)
+
+    print(transition )
+    print('State: ',state)
+
     sorted_items = sorted(enumerate(all_items), key=lambda x: state[x[0]], reverse=True)
     return {item: i+1 for i, (_, item) in enumerate(sorted_items)}
 
@@ -294,14 +318,14 @@ if __name__ == "__main__":
     # Example 1: Dict format 
     rankings_dict = [
         {'A': 1, 'B': 2, 'C': 3, 'D': 4},
-        {'B': 1, 'A': 2, 'D': 3, 'C': 4},
+        {'B': 1, 'D': 2, 'A': 3, 'C': 4},
         {'A': 1, 'C': 2, 'B': 3, 'D': 4},
     ]
     
     # Example 2: List format 
     rankings_list = [
         ['A', 'B', 'C', 'D'],
-        ['B', 'A', 'D', 'C'],
+        ['B', 'D', 'A', 'C'],
         ['A', 'C', 'B', 'D'],
     ]
     
@@ -309,14 +333,10 @@ if __name__ == "__main__":
     rankings_partial = [
         {'A': 1, 'B': 2, 'C': 3},
         {'B': 1, 'D': 2, 'A': 3},
-        {'C': 1, 'A': 2, 'D': 3},
+        {'A': 1, 'C': 2, 'B': 3},
     ]
     
-    print("Testing all MC methods with dict input:")
-    print("MC1:", markov_chain_mc1(rankings_dict))
-    print("MC2:", markov_chain_mc2(rankings_dict))
-    print("MC3:", markov_chain_mc3(rankings_dict))
-    print("MC4:", markov_chain_mc4(rankings_dict))
+   
     
     print("\nTesting all MC methods with list input:")
     print("MC1:", markov_chain_mc1(rankings_list))
